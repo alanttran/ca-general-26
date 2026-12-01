@@ -16,6 +16,18 @@ export interface SiteUpdateBuild {
 
 export const SITE_UPDATE_BUILDS: SiteUpdateBuild[] = [
   {
+    dateLabel: 'November 30, 2026',
+    lede: 'Election results update.',
+    panels: [
+      {
+        summary: 'Election results',
+        bullets: [
+          'Results: no new AP calls today and no lead changes. Vote shares refreshed from the latest counts: Secretary of State Nov 30, 5:21 p.m., LA County Nov 30, 5:46 p.m., San Diego Nov 30, 1:11 p.m., Santa Clara Nov 30, 4:49 p.m. Orange, Riverside, Alameda (certified), Denver, Colorado and Placer are unchanged.',
+        ],
+      },
+    ],
+  },
+  {
     dateLabel: 'November 27, 2026',
     lede: 'Election results update.',
     panels: [

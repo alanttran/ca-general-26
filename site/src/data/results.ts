@@ -34,11 +34,11 @@ const AP_CA_ALL = `${AP_CA}california-results/`;
 const AP_CO_ALL = `${AP_CA}colorado-results/`;
 const ap = (winner: string, url: string, when = 'Nov 3'): RaceResult => ({ status: 'called', winner, source: 'AP', when, url });
 const lead = (source: string, when: string, url: string) => (winner: string, pct?: number | number[]): RaceResult => ({ status: 'leading', winner, source, when, url, ...(pct === undefined ? {} : { pct }) });
-const sos = lead('CA Secretary of State', 'Nov 27, 12:37 p.m. update', 'https://electionresults.sos.ca.gov/');
+const sos = lead('CA Secretary of State', 'Nov 30, 5:21 p.m. update', 'https://electionresults.sos.ca.gov/');
 const sosRet = lead('CA Secretary of State', 'Nov 27, 12:37 p.m. update', 'https://electionresults.sos.ca.gov/');
-const sosBm = lead('CA Secretary of State', 'Nov 27, 12:37 p.m. update', 'https://electionresults.sos.ca.gov/returns/ballot-measures');
-const sdc = lead('San Diego County Registrar', 'Nov 20, 5:47 p.m. update', 'https://www.livevoterturnout.com/ENR/sandiegocaenr/25/en/Index_25.html');
-const lac = lead('LA County Registrar', 'Nov 27, 12:33 p.m. update', 'https://results.lavote.gov/#year=2026&election=4348');
+const sosBm = lead('CA Secretary of State', 'Nov 30, 5:21 p.m. update', 'https://electionresults.sos.ca.gov/returns/ballot-measures');
+const sdc = lead('San Diego County Registrar', 'Nov 30, 1:11 p.m. update', 'https://www.livevoterturnout.com/ENR/sandiegocaenr/25/en/Index_25.html');
+const lac = lead('LA County Registrar', 'Nov 30, 5:46 p.m. update', 'https://results.lavote.gov/#year=2026&election=4348');
 const occ = lead('Orange County Registrar', 'Nov 25, 7:18 p.m. update', 'https://www.livevoterturnout.com/ENR/orangecaenr/24/en/phkv4sV_Index_24.html');
 const riv = lead('Riverside County Registrar', 'Nov 25, 6:00 p.m. update', 'https://www.livevoterturnout.com/ENR/riversidecaenr/12/en/Index_12.html');
 const plc = lead('Placer County Elections', 'Nov 4, 12:16 a.m. update', 'https://www.placercountyelections.gov/Uploads/documents/11032026/11032026_results05.pdf');
@@ -46,7 +46,7 @@ const plc = lead('Placer County Elections', 'Nov 4, 12:16 a.m. update', 'https:/
 // Alameda certified its final results on Nov 25; for races AP doesn't call, a certified count is a call.
 const alaCert = (winner: string): RaceResult => ({ status: 'called', winner, source: 'Alameda County Registrar', when: 'Nov 25', url: 'https://alamedacountyca.gov/rovresults/260' });
 const ala = lead('Alameda County Registrar', 'Nov 25, 6:34 p.m. update', 'https://alamedacountyca.gov/rovresults/260');
-const scc = lead('Santa Clara County Registrar', 'Nov 25, 4:09 p.m. update', 'https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary');
+const scc = lead('Santa Clara County Registrar', 'Nov 30, 4:49 p.m. update', 'https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary');
 const cos = lead('Colorado Secretary of State', 'Nov 13, 4:40 p.m. MT update', 'https://results.enr.clarityelections.com/CO/127407/');
 const den = lead('Denver Elections', 'Nov 24, 10:59 a.m. MT update', 'https://results.enr.clarityelections.com/CO/Denver/127425/');
 
@@ -250,24 +250,24 @@ export const RESULTS: Record<string, RaceResult> = {
   'sd-supervisor-d4': sdc('Montgomery Steppe', 67.02),
   'sd-supervisor-d5': sdc('Jones', 58.39),
   'sd-county-board-ed-d3': sdc('Muñoz', 63.67),
-  'sd-county-board-ed-d5': sdc('Shea', 68.46),
+  'sd-county-board-ed-d5': sdc('Shea', 68.45),
   'sd-measure-a': sdc('Yes', 53.46),
-  'sd-measure-b': sdc('Yes', 53.72),
+  'sd-measure-b': sdc('Yes', 53.73),
   'sdusd-measure-m': sdc('Yes', 68.25),
   'sdusd-district-b': sdc('Hazan', 100),
   'sdusd-district-c': sdc('Gore', 100),
-  'sdccd-district-a': sdc('Nieto Senour', 78.67),
+  'sdccd-district-a': sdc('Nieto Senour', 78.66),
   'sdccd-district-c': sdc('Milgrim', 73.27),
-  'sd-city-council-d2': sdc('Crosby', 57.02),
+  'sd-city-council-d2': sdc('Crosby', 57.03),
   'sd-city-council-d4': sdc('Abraham', 53.21),
-  'sd-city-council-d6': sdc('Lee', 62.45),
-  'sd-city-council-d8': sdc('Martinez', 57.33),
-  'san-ysidro-sd-board': sdc('Lopez, Arias, Rosario', [18.03, 16.61, 16.45]),
-  'sduhsd-trustee-area-3': sdc('Doyle', 63.9),
-  'sduhsd-trustee-area-5': sdc('Moodie', 58.9),
+  'sd-city-council-d6': sdc('Lee', 62.44),
+  'sd-city-council-d8': sdc('Martinez', 57.34),
+  'san-ysidro-sd-board': sdc('Lopez, Arias, Rosario', [18.04, 16.61, 16.45]),
+  'sduhsd-trustee-area-3': sdc('Doyle', 63.89),
+  'sduhsd-trustee-area-5': sdc('Moodie', 58.91),
   'del-mar-city-council': sdc('Spieker, Grewal', [32.89, 26.91]),
-  'poway-usd-area-b': sdc('Sosnowski', 55.85),
-  'poway-usd-area-c': sdc('Plotzke', 61.3),
+  'poway-usd-area-b': sdc('Sosnowski', 55.86),
+  'poway-usd-area-c': sdc('Plotzke', 61.31),
   'poway-usd-area-d': sdc("O'Connor-Ratcliff", 54.5),
   'palomar-ccd-area-1': sdc('Patacsil', 56.09),
   'palomar-ccd-area-5': sdc('Jeffries', 45.76),
@@ -277,70 +277,70 @@ export const RESULTS: Record<string, RaceResult> = {
   'cvesd-seat-1': sdc('Castillo Tolston', 55.09),
   'cvesd-seat-3': sdc('Segura', 46.51),
   'cvesd-seat-5': sdc('Dominguez Cervantes', 39.77),
-  'swc-trustee-area-1': sdc('Moreno', 58.13),
-  'swc-trustee-area-4': sdc('Cuellar-Martinez', 49.55),
-  'chula-vista-mayor': sdc('McCann', 56.02),
+  'swc-trustee-area-1': sdc('Moreno', 58.12),
+  'swc-trustee-area-4': sdc('Cuellar-Martinez', 49.56),
+  'chula-vista-mayor': sdc('McCann', 56.01),
   'chula-vista-council-d1': sdc('Chavez', 58.58),
-  'chula-vista-council-d2': sdc('Preciado', 53.25),
+  'chula-vista-council-d2': sdc('Preciado', 53.26),
   'chula-vista-city-attorney': sdc('Verdugo', 100),
-  'otay-water-div-3': sdc('Croucher', 73.58),
-  'encinitas-usd-board': sdc('Hargrave, Shen, Cocayne', [23.64, 21.71, 21.45]),
+  'otay-water-div-3': sdc('Croucher', 73.57),
+  'encinitas-usd-board': sdc('Hargrave, Shen, Cocayne', [23.64, 21.7, 21.45]),
   'del-mar-usd-board': sdc('Kholos, Rafner, Fitzpatrick', [32.24, 26.2, 21.16]),
   'carlsbad-mayor': sdc('Blackburn', 70.39),
   'carlsbad-city-clerk': sdc('Freisinger', 100),
   'carlsbad-city-treasurer': sdc('Peacox', 66.59),
-  'carlsbad-council-d3': sdc('Bhat-Patel', 70.54),
+  'carlsbad-council-d3': sdc('Bhat-Patel', 70.55),
   'euhsd-trustee-area-1': sdc('Weller', 54.06),
-  'euhsd-trustee-area-2': sdc('Hinrichs', 44.37),
-  'euhsd-trustee-area-5': sdc('Vincent', 57),
-  'eusd-trustee-area-2': sdc('Shulok', 55.94),
-  'eusd-trustee-area-4': sdc('Harper', 55.34),
+  'euhsd-trustee-area-2': sdc('Hinrichs', 44.36),
+  'euhsd-trustee-area-5': sdc('Vincent', 56.99),
+  'eusd-trustee-area-2': sdc('Shulok', 55.93),
+  'eusd-trustee-area-4': sdc('Harper', 55.35),
   'eusd-trustee-area-5': sdc('Wagner', 61.91),
-  'escondido-mayor': sdc('Velazquez', 52.31),
-  'escondido-council-d1': sdc('Valenzuela', 69.46),
+  'escondido-mayor': sdc('Velazquez', 52.32),
+  'escondido-council-d1': sdc('Valenzuela', 69.45),
   'escondido-council-d2': sdc('DiMartino', 53.04),
-  'deer-springs-fire-board': sdc('Gordon, Kerrin, Caples', [28.92, 24.72, 21.48]),
-  'rincon-water-div-3': sdc('Martinez', 52.77),
+  'deer-springs-fire-board': sdc('Gordon, Kerrin, Caples', [28.91, 24.72, 21.49]),
+  'rincon-water-div-3': sdc('Martinez', 52.78),
   'suhsd-trustee-area-1': sdc('Betancourt-Castañeda', 67.35),
-  'el-cajon-mayor': sdc('Wells', 56.29),
-  'el-cajon-council-d1': sdc('Kaye', 52.23),
-  'cajon-valley-trustee-area-2': sdc('Covell', 58.4),
-  'cajon-valley-trustee-area-3': sdc('Schworm', 51.07),
-  'guhsd-trustee-area-3': sdc('Littrell', 54.95),
+  'el-cajon-mayor': sdc('Wells', 56.26),
+  'el-cajon-council-d1': sdc('Kaye', 52.22),
+  'cajon-valley-trustee-area-2': sdc('Covell', 58.38),
+  'cajon-valley-trustee-area-3': sdc('Schworm', 51.02),
+  'guhsd-trustee-area-3': sdc('Littrell', 54.97),
   'guhsd-trustee-area-4': sdc('Mull', 50.36),
   'la-mesa-mayor': sdc('Normandy-Dillard', 48.13),
   'la-mesa-city-council': sdc('Alo, Natalia', [50.25, 49.75]),
-  'la-mesa-city-treasurer': sdc('Stewart', 53.29),
-  'lmsvsd-trustee-area-1': sdc('Tweedle', 52.77),
+  'la-mesa-city-treasurer': sdc('Stewart', 53.3),
+  'lmsvsd-trustee-area-1': sdc('Tweedle', 52.78),
   'lmsvsd-trustee-area-2': sdc('Littig', 51.8),
-  'lmsvsd-trustee-area-3': sdc('Coston', 60.34),
-  'helix-water-div-2': sdc('Damsky', 71.33),
-  'helix-water-div-4': sdc('Hedberg', 61.63),
-  'lmsvsd-measure-aa': sdc('Yes', 66.75),
-  'gcccd-measure-g': sdc('Yes', 55.28), // bonds need 55% Yes
-  'santee-council-d1': sdc('McNelis', 61.8),
-  'santee-council-d2': sdc('Hall', 57.7),
-  'santee-sd-seat-1': sdc('Petretta', 59.06),
+  'lmsvsd-trustee-area-3': sdc('Coston', 60.35),
+  'helix-water-div-2': sdc('Damsky', 71.34),
+  'helix-water-div-4': sdc('Hedberg', 61.62),
+  'lmsvsd-measure-aa': sdc('Yes', 66.76),
+  'gcccd-measure-g': sdc('Yes', 55.29), // bonds need 55% Yes
+  'santee-council-d1': sdc('McNelis', 61.83),
+  'santee-council-d2': sdc('Hall', 57.69),
+  'santee-sd-seat-1': sdc('Petretta', 59.05),
   'santee-sd-seat-5': sdc('Dobesh', 54.88),
-  'padre-dam-water-div-1': sdc('Woods', 50.22),
+  'padre-dam-water-div-1': sdc('Woods', 50.24),
   'santee-measure-y': sdc('No', 41.49),
   'santee-sd-measure-bb': sdc('No', 52.79),
   'oceanside-council-d1': sdc('Joyce', 62.32),
-  'oceanside-council-d2': sdc('Robinson', 38.06),
-  'oceanside-usd-trustee-area-1': sdc('Licona', 62.14),
-  'oceanside-usd-trustee-area-3': sdc('Pearson', 54.56),
+  'oceanside-council-d2': sdc('Robinson', 38.05),
+  'oceanside-usd-trustee-area-1': sdc('Licona', 62.11),
+  'oceanside-usd-trustee-area-3': sdc('Pearson', 54.6),
   'oceanside-usd-trustee-area-4': sdc('Riojas Alvarez', 59.63),
   'tri-city-healthcare-zone-2': sdc('Lauriano', 61.45),
   'oceanside-measure-r': sdc('Yes', 64.65),
   'oceanside-measure-s': sdc('Yes', 50.18),
-  'vista-mayor': sdc('Zuniga', 51.85),
+  'vista-mayor': sdc('Zuniga', 51.86),
   'vista-council-d1': sdc('Contreras', 50.27),
-  'vista-council-d4': sdc("O'Donnell", 70.77),
+  'vista-council-d4': sdc("O'Donnell", 70.76),
   'vista-usd-trustee-area-3': sdc('Alvarado', 68.59),
-  'san-marcos-usd-area-e': sdc('Baker', 56.49),
-  'vista-irrigation-div-2': sdc('Vásquez', 46.42),
-  'vista-usd-measure-n': sdc('Yes', 59.06), // bonds need 55% Yes
-  'fuesd-measure-k': sdc('Yes', 56), // bonds need 55% Yes
+  'san-marcos-usd-area-e': sdc('Baker', 56.51),
+  'vista-irrigation-div-2': sdc('Vásquez', 46.41),
+  'vista-usd-measure-n': sdc('Yes', 59.07), // bonds need 55% Yes
+  'fuesd-measure-k': sdc('Yes', 56.02), // bonds need 55% Yes
 
   // Los Angeles County
   'la-sheriff': ap('Luna', AP_CA_ALL),
