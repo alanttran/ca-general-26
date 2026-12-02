@@ -16,6 +16,18 @@ export interface SiteUpdateBuild {
 
 export const SITE_UPDATE_BUILDS: SiteUpdateBuild[] = [
   {
+    dateLabel: 'December 1, 2026',
+    lede: 'Election results update.',
+    panels: [
+      {
+        summary: 'Election results',
+        bullets: [
+          'Results: Riverside County certified its final results on Nov 30, so its 11 races here (Superior Court Office 10, Murrieta and Temecula school boards, Temecula Council District 5, Rancho California Water, RCTC Measure A, and the Murrieta and Temecula bond measures) now show as certified. No new AP calls and no lead changes elsewhere. Vote shares refreshed from Secretary of State Dec 1, 2:55 p.m. and LA County Dec 1, 6:00 p.m. San Diego, Orange, Santa Clara, Alameda (certified), Denver, Colorado and Placer are unchanged.',
+        ],
+      },
+    ],
+  },
+  {
     dateLabel: 'November 30, 2026',
     lede: 'Election results update.',
     panels: [

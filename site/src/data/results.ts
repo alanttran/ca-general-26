@@ -34,13 +34,14 @@ const AP_CA_ALL = `${AP_CA}california-results/`;
 const AP_CO_ALL = `${AP_CA}colorado-results/`;
 const ap = (winner: string, url: string, when = 'Nov 3'): RaceResult => ({ status: 'called', winner, source: 'AP', when, url });
 const lead = (source: string, when: string, url: string) => (winner: string, pct?: number | number[]): RaceResult => ({ status: 'leading', winner, source, when, url, ...(pct === undefined ? {} : { pct }) });
-const sos = lead('CA Secretary of State', 'Nov 30, 5:21 p.m. update', 'https://electionresults.sos.ca.gov/');
-const sosRet = lead('CA Secretary of State', 'Nov 27, 12:37 p.m. update', 'https://electionresults.sos.ca.gov/');
-const sosBm = lead('CA Secretary of State', 'Nov 30, 5:21 p.m. update', 'https://electionresults.sos.ca.gov/returns/ballot-measures');
+const sos = lead('CA Secretary of State', 'Dec 1, 2:55 p.m. update', 'https://electionresults.sos.ca.gov/');
+const sosRet = lead('CA Secretary of State', 'Dec 1, 2:55 p.m. update', 'https://electionresults.sos.ca.gov/');
+const sosBm = lead('CA Secretary of State', 'Dec 1, 2:55 p.m. update', 'https://electionresults.sos.ca.gov/returns/ballot-measures');
 const sdc = lead('San Diego County Registrar', 'Nov 30, 1:11 p.m. update', 'https://www.livevoterturnout.com/ENR/sandiegocaenr/25/en/Index_25.html');
-const lac = lead('LA County Registrar', 'Nov 30, 5:46 p.m. update', 'https://results.lavote.gov/#year=2026&election=4348');
+const lac = lead('LA County Registrar', 'Dec 1, 6:00 p.m. update', 'https://results.lavote.gov/#year=2026&election=4348');
 const occ = lead('Orange County Registrar', 'Nov 25, 7:18 p.m. update', 'https://www.livevoterturnout.com/ENR/orangecaenr/24/en/phkv4sV_Index_24.html');
-const riv = lead('Riverside County Registrar', 'Nov 25, 6:00 p.m. update', 'https://www.livevoterturnout.com/ENR/riversidecaenr/12/en/Index_12.html');
+// Riverside posted final certified results on Nov 30; for races AP doesn't call, a certified count is a call.
+const riv = (winner: string): RaceResult => ({ status: 'called', winner, source: 'Riverside County Registrar', when: 'Nov 30', url: 'https://www.livevoterturnout.com/ENR/riversidecaenr/12/en/Index_12.html' });
 const plc = lead('Placer County Elections', 'Nov 4, 12:16 a.m. update', 'https://www.placercountyelections.gov/Uploads/documents/11032026/11032026_results05.pdf');
 
 // Alameda certified its final results on Nov 25; for races AP doesn't call, a certified count is a call.
@@ -391,17 +392,17 @@ export const RESULTS: Record<string, RaceResult> = {
   'garden-grove-council-d3': occ('Tran', 53.85),
 
   // Riverside County
-  'rivco-superior-court-10': riv('Paradise', 51.69),
-  'mvusd-trustee-area-1': riv('Pardue', 56.08),
-  'mvusd-trustee-area-2': riv('Young', 54.05),
-  'rcwd-board': riv('Plummer, Brady, Harkey, Woodrome', [22.94, 22.76, 22.59, 15.96]),
-  'mvusd-measure-m': riv('No', 51.64), // bonds need 55% Yes,
-  'rctc-measure-a': riv('Yes', 71.29),
-  'temecula-council-d5': riv('Schwank', 35.47),
-  'tvusd-trustee-area-2': riv('Barham', 52.19),
-  'tvusd-trustee-area-4': riv('Sola', 54.27),
-  'msjc-trustee-area-3': riv('Carpenter', 65.18),
-  'tvusd-measure-s': riv('No', 53.76), // bonds need 55% Yes
+  'rivco-superior-court-10': riv('Paradise'),
+  'mvusd-trustee-area-1': riv('Pardue'),
+  'mvusd-trustee-area-2': riv('Young'),
+  'rcwd-board': riv('Plummer, Brady, Harkey, Woodrome'),
+  'mvusd-measure-m': riv('No'), // bonds need 55% Yes,
+  'rctc-measure-a': riv('Yes'),
+  'temecula-council-d5': riv('Schwank'),
+  'tvusd-trustee-area-2': riv('Barham'),
+  'tvusd-trustee-area-4': riv('Sola'),
+  'msjc-trustee-area-3': riv('Carpenter'),
+  'tvusd-measure-s': riv('No'), // bonds need 55% Yes
 
   // Placer County
   'rocklin-city-council': plc('Halldin, Gayaldo', [44.48, 37.47]),
