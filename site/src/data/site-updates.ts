@@ -16,6 +16,18 @@ export interface SiteUpdateBuild {
 
 export const SITE_UPDATE_BUILDS: SiteUpdateBuild[] = [
   {
+    dateLabel: 'December 2, 2026',
+    lede: 'Election results update.',
+    panels: [
+      {
+        summary: 'Election results',
+        bullets: [
+          'Results: no new AP calls and no lead changes. Refreshed from the Secretary of State count (Dec 2, 4:15 p.m.): Prop 4 is still failing, now with 49.8% Yes, and the State Senate 6 and 32 and Assembly 72 leads are unchanged. The Colorado judicial retention races (Supreme Court and Court of Appeals) all stay retained as of the Dec 2 update. LA County, San Diego, Orange, Santa Clara and Denver have posted no new counts.',
+        ],
+      },
+    ],
+  },
+  {
     dateLabel: 'December 1, 2026',
     lede: 'Election results update.',
     panels: [
