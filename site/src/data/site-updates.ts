@@ -16,6 +16,18 @@ export interface SiteUpdateBuild {
 
 export const SITE_UPDATE_BUILDS: SiteUpdateBuild[] = [
   {
+    dateLabel: 'December 3, 2026',
+    lede: 'Election results update.',
+    panels: [
+      {
+        summary: 'Election results',
+        bullets: [
+          'Results: no new AP calls and no lead changes. Refreshed the Secretary of State count (Dec 3, 5:07 p.m.): Prop 4 is still failing at 49.8% Yes, and the State Senate 6 and 32 and Assembly 72 leads are unchanged. Santa Clara County now labels its results official final (Dec 3), with the same shares. San Diego, Orange and Colorado had no new count.',
+        ],
+      },
+    ],
+  },
+  {
     dateLabel: 'December 2, 2026',
     lede: 'Election results update.',
     panels: [

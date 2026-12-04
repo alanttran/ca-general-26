@@ -34,9 +34,9 @@ const AP_CA_ALL = `${AP_CA}california-results/`;
 const AP_CO_ALL = `${AP_CA}colorado-results/`;
 const ap = (winner: string, url: string, when = 'Nov 3'): RaceResult => ({ status: 'called', winner, source: 'AP', when, url });
 const lead = (source: string, when: string, url: string) => (winner: string, pct?: number | number[]): RaceResult => ({ status: 'leading', winner, source, when, url, ...(pct === undefined ? {} : { pct }) });
-const sos = lead('CA Secretary of State', 'Dec 2, 4:15 p.m. update', 'https://electionresults.sos.ca.gov/');
-const sosRet = lead('CA Secretary of State', 'Dec 2, 4:15 p.m. update', 'https://electionresults.sos.ca.gov/');
-const sosBm = lead('CA Secretary of State', 'Dec 2, 4:15 p.m. update', 'https://electionresults.sos.ca.gov/returns/ballot-measures');
+const sos = lead('CA Secretary of State', 'Dec 3, 5:07 p.m. update', 'https://electionresults.sos.ca.gov/');
+const sosRet = lead('CA Secretary of State', 'Dec 3, 5:07 p.m. update', 'https://electionresults.sos.ca.gov/');
+const sosBm = lead('CA Secretary of State', 'Dec 3, 5:07 p.m. update', 'https://electionresults.sos.ca.gov/returns/ballot-measures');
 const sdc = lead('San Diego County Registrar', 'Nov 30, 1:11 p.m. update', 'https://www.livevoterturnout.com/ENR/sandiegocaenr/25/en/Index_25.html');
 const lac = lead('LA County Registrar', 'Dec 1, 6:00 p.m. update', 'https://results.lavote.gov/#year=2026&election=4348');
 const occ = lead('Orange County Registrar', 'Nov 25, 7:18 p.m. update', 'https://www.livevoterturnout.com/ENR/orangecaenr/24/en/phkv4sV_Index_24.html');
@@ -47,7 +47,7 @@ const plc = lead('Placer County Elections', 'Nov 4, 12:16 a.m. update', 'https:/
 // Alameda certified its final results on Nov 25; for races AP doesn't call, a certified count is a call.
 const alaCert = (winner: string): RaceResult => ({ status: 'called', winner, source: 'Alameda County Registrar', when: 'Nov 25', url: 'https://alamedacountyca.gov/rovresults/260' });
 const ala = lead('Alameda County Registrar', 'Nov 25, 6:34 p.m. update', 'https://alamedacountyca.gov/rovresults/260');
-const scc = lead('Santa Clara County Registrar', 'Nov 30, 4:49 p.m. update', 'https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary');
+const scc = lead('Santa Clara County Registrar', 'Dec 3, 12:12 p.m. update', 'https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary');
 const cos = lead('Colorado Secretary of State', 'Dec 2, 8:33 a.m. MT update', 'https://results.enr.clarityelections.com/CO/127407/');
 const den = lead('Denver Elections', 'Nov 24, 10:59 a.m. MT update', 'https://results.enr.clarityelections.com/CO/Denver/127425/');
 
